@@ -10,7 +10,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
 
   if (!query || !source) return NextResponse.json({ error: 'query and source required' }, { status: 400 })
 
-  const state = readProfiles()
+  const state = await readProfiles()
   const profile = state.profiles.find(p => p.id === id)
   if (!profile) return NextResponse.json({ error: 'Profile not found' }, { status: 404 })
 
@@ -22,7 +22,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     createdAt: createdAt ?? new Date().toISOString(),
   }
   profile.searches.push(search)
-  writeProfiles(state)
+  await writeProfiles(state)
   return NextResponse.json(search)
 }
 
@@ -30,11 +30,11 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
   const { id } = await params
   const { searches } = await req.json()
 
-  const state = readProfiles()
+  const state = await readProfiles()
   const profile = state.profiles.find(p => p.id === id)
   if (!profile) return NextResponse.json({ error: 'Profile not found' }, { status: 404 })
 
   profile.searches = searches
-  writeProfiles(state)
+  await writeProfiles(state)
   return NextResponse.json(profile)
 }

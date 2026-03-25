@@ -12,9 +12,9 @@ export default function ProductCard({ product }: { product: Product }) {
       href={product.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="flex flex-col w-44 flex-shrink-0 rounded-sm group cursor-pointer"
+      className="flex flex-col w-52 flex-shrink-0 group cursor-pointer"
     >
-      <div className="relative w-full aspect-[2/3] overflow-hidden bg-gray-100">
+      <div className="relative w-full aspect-[2/3] overflow-hidden bg-wash">
         {product.image ? (
           <Image
             src={product.image}
@@ -24,18 +24,16 @@ export default function ProductCard({ product }: { product: Product }) {
             unoptimized
           />
         ) : (
-          <div className="w-full h-full flex items-center justify-center text-gray-400 text-xs">
+          <div className="w-full h-full flex items-center justify-center text-lo text-xs">
             No image
           </div>
         )}
       </div>
-      <div className="px-3 pt-3 pb-4 flex flex-col gap-1.5">
-        <p className="text-xs text-gray-900 line-clamp-2 leading-relaxed">
-          {product.title}
-        </p>
-        <span className="text-xs font-light text-gray-900 tracking-wide">{formattedPrice}</span>
+      <div className="px-0 pt-3 pb-4 flex flex-col gap-1">
+        <span className="text-sm font-light text-hi tracking-wide">{formattedPrice}</span>
+        <p className="text-[11px] text-mid line-clamp-2 leading-relaxed">{product.title}</p>
         {product.condition && (
-          <span className="text-[10px] uppercase tracking-widest text-gray-400">{product.condition}</span>
+          <span className="text-[10px] uppercase tracking-widest text-lo">{product.condition}</span>
         )}
       </div>
     </a>
